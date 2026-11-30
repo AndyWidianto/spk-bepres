@@ -8,6 +8,10 @@ use App\Http\Controllers\WeightedProductController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
 
+Route::get('/', function () {
+    return redirect('/dashboard');
+});
+
 Route::middleware('auth')->group(function () {
     Route::resource('students', StudentController::class);
     Route::resource('criterias', CriteriaController::class);
